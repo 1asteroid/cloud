@@ -1,0 +1,32 @@
+version: "3"
+
+services:
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "5000:5000"
+    networks:
+      - micro-net
+
+  product-service:
+    build: ./product-service
+    ports:
+      - "3000:3000"
+    depends_on:
+      - auth-service
+    networks:
+      - micro-net
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - auth-service
+      - product-service
+    networks:
+      - micro-net
+
+networks:
+  micro-net:
+    driver: bridge
